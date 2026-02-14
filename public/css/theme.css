@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900;1000&display=swap');
+
+:root {
+    --primary: #F25B4C;
+    --secondary: #F2B24A;
+    --accent: #42B7B0;
+    --dark: #0B0B0B;
+    --bg: #FFFFFF;
+    --text: #111111;
+    --muted: #6B7280;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    direction: rtl;
+    text-align: right;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-secondary {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+    color: #111;
+}
+
+.btn-accent {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.navbar {
+    background-color: var(--dark);
+}
+
+.badge-pending {
+    background-color: var(--secondary);
+    color: #111;
+}
+
+.badge-confirmed {
+    background-color: var(--accent);
+}
+
+.badge-rejected, .badge-canceled {
+    background-color: var(--primary);
+}
+
+/* Large touch targets for POS */
+.pos-btn {
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 1.1rem;
+}

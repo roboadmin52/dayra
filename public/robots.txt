@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /pos
+Disallow: /admin
+Disallow: /qr
+Allow: /
+Allow: /book
+Allow: /rooms
+Allow: /feedback
