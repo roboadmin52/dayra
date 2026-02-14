@@ -24,9 +24,9 @@ class BookingService
         $this->customerService = $customerService;
     }
 
-    public function checkAvailability($room_id, $start, $end, $party_size, $exclude_booking_id = null)
+    public function checkAvailability($room_id, $start, $end, $party_size, $exclude_booking_id = null, $findAlternatives = true)
     {
-        return DB::transaction(function () use ($room_id, $start, $end, $party_size, $exclude_booking_id) {
+        return DB::transaction(function () use ($room_id, $start, $end, $party_size, $exclude_booking_id, $findAlternatives) {
             $room = Room::lockForUpdate()->findOrFail($room_id);
             $startTime = Carbon::parse($start);
             $endTime = Carbon::parse($end);
@@ -66,6 +66,10 @@ class BookingService
                 ];
             }
 
+            if (!$findAlternatives) {
+                return ['available' => false];
+            }
+
             // Generate alternatives
             $alternatives = $this->generateAlternatives($room, $startTime, $endTime, $party_size);
 
@@ -88,7 +92,7 @@ class BookingService
             ->get();
 
         foreach ($otherRooms as $otherRoom) {
-            $check = $this->checkAvailability($otherRoom->id, $start, $end, $party_size);
+            $check = $this->checkAvailability($otherRoom->id, $start, $end, $party_size, null, false);
             if ($check['available']) {
                 $alternatives[] = [
                     'type' => 'room',
@@ -106,7 +110,7 @@ class BookingService
 
         while ($nextSlot->lessThan($limit) && count($alternatives) < 5) {
             $nextEnd = $nextSlot->copy()->addMinutes($duration);
-            $check = $this->checkAvailability($room->id, $nextSlot, $nextEnd, $party_size);
+            $check = $this->checkAvailability($room->id, $nextSlot, $nextEnd, $party_size, null, false);
             if ($check['available']) {
                 $alternatives[] = [
                     'type' => 'time',

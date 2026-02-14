@@ -13,22 +13,26 @@ class StaffSeeder extends Seeder
      */
     public function run(): void
     {
-        Staff::create([
-            'name' => 'مدير النظام',
-            'email' => 'admin@dayra.com',
-            'password' => Hash::make('password'),
-            'role' => 'admin',
-            'pin_hash' => Hash::make('1234'),
-            'is_active' => true,
-        ]);
+        Staff::updateOrCreate(
+            ['email' => 'admin@dayra.com'],
+            [
+                'name' => 'مدير النظام',
+                'password' => Hash::make('password'),
+                'role' => 'admin',
+                'pin_hash' => Hash::make('1234'),
+                'is_active' => true,
+            ]
+        );
 
-        Staff::create([
-            'name' => 'محمد الموظف',
-            'email' => 'reception@dayra.com',
-            'password' => Hash::make('password'),
-            'role' => 'receptionist',
-            'pin_hash' => Hash::make('5678'),
-            'is_active' => true,
-        ]);
+        Staff::updateOrCreate(
+            ['email' => 'reception@dayra.com'],
+            [
+                'name' => 'محمد الموظف',
+                'password' => Hash::make('password'),
+                'role' => 'receptionist',
+                'pin_hash' => Hash::make('5678'),
+                'is_active' => true,
+            ]
+        );
     }
 }
